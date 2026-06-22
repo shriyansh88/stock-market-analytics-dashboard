@@ -12,7 +12,7 @@ from newsapi import NewsApiClient
 # ==========================
 
 newsapi = NewsApiClient(
-    api_key="YOUR_NEWSAPI_KEY"  # Replace with your NewsAPI key
+    api_key=st.secrets["NEWS_API_KEY"]
 )
 
 
@@ -301,7 +301,7 @@ if stock is not None and period is not None:
         )
 
         positive = sentiments.get(
-            "Positive",try
+            "Positive",
             0
         )
 
