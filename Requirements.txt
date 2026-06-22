@@ -1,0 +1,6 @@
+streamlit
+pandas
+yfinance
+textblob
+newsapi-python
+matplotlib
