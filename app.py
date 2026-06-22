@@ -137,6 +137,7 @@ if period is not None:
     period = period_map[period]
 
 if stock is not None and period is not None:
+    st.info("👈 Please select a stock and time period from the sidebar to start analysis.")
 
     # ==========================
     # STOCK DATA
@@ -289,6 +290,10 @@ if stock is not None and period is not None:
     # NEWS SENTIMENT
     # ==========================
 
+    positive = 0
+    neutral = 1
+    negative = 0
+
     try:
 
         sentiments = (
@@ -296,7 +301,7 @@ if stock is not None and period is not None:
         )
 
         positive = sentiments.get(
-            "Positive",
+            "Positive",try
             0
         )
 
@@ -346,7 +351,10 @@ if stock is not None and period is not None:
 
     fig, ax = plt.subplots(
     figsize=(4,4)
-)
+    )
+
+    if positive + neutral + negative == 0:
+        positive = 1
 
     ax.pie(
         [positive, neutral, negative],
