@@ -136,8 +136,9 @@ period_map = {
 if period is not None:
     period = period_map[period]
 
-if stock is not None and period is not None:
+if stock is None or period is None:
     st.info("👈 Please select a stock and time period from the sidebar to start analysis.")
+else:
 
     # ==========================
     # STOCK DATA
